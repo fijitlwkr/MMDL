@@ -12,6 +12,6 @@
   "status_ok": 900,
   "m0_inputs_and_prompt_tokens_match": true,
   "config_sha256_matches_frozen_main": true,
-  "local_raw": "C:\\Users\\brain\\Documents\\ChatGPT\\MMDL\\work\\eval_B_20261101\\runs\\E2\\generation\\raw.jsonl",
-  "local_archive": "C:\\Users\\brain\\Documents\\ChatGPT\\MMDL\\work\\eval_B_20261101\\runs\\E2\\E2_records_20261101.tar.gz"
+  "local_raw": "<LOCAL_MMDL>\\work\\eval_B_20261101\\runs\\E2\\generation\\raw.jsonl",
+  "local_archive": "<LOCAL_MMDL>\\work\\eval_B_20261101\\runs\\E2\\E2_records_20261101.tar.gz"
 }
