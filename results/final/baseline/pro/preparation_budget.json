@@ -1,0 +1,11 @@
+{
+  "raw_sha256": "a4ab2146db83468e7f9583cb2cd801ab1b12b8c5c7672f976fb0c26bdabfd143",
+  "automatic": 1217,
+  "judge": 513,
+  "rule_extraction_failure": 510,
+  "conflict": 3,
+  "api_calls": 0,
+  "conservative_cost_usd": "3.1922324",
+  "input_tokens_bound": 7964165,
+  "output_tokens_bound": 4104
+}
