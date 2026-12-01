@@ -26,12 +26,11 @@ git tag pre-seed-robustness                    # 로컬 태그만. 분기 지점
 git checkout -b exp/baseline-seed-robustness   # README Branch Naming 규칙: <type>/<short-description>
 ```
 
-이 브랜치에서 추가되는 경로는 아래 세 곳뿐이다. 그 밖의 변경이 보이면 실수다.
+main 병합 후 이 실험의 파일은 아래 두 곳에 있다. (브랜치 작업 당시 계획했던 `reports/baseline_seed_robustness.md`는 만들지 않았다.)
 
 ```
-experiments/baseline-seed-robustness/      # 스크립트·문서 (이 폴더)
-experiments/baseline-seed-robustness/results/          # 실행 결과 (arm별 하위 폴더 + analysis/)
-reports/baseline_seed_robustness.md        # 발표용 정리 (분석 후 작성)
+experiments/baseline-seed-robustness/            # 스크립트·문서 (이 폴더)
+experiments/baseline-seed-robustness/results/    # 실행 결과 (arm별 하위 폴더 + analysis/)
 ```
 
 커밋 메시지: 스크립트 `exp(seed): ...`, 결과 `eval(seed): ...`.
@@ -49,7 +48,7 @@ chmod +x .git/hooks/pre-push
 ```
 
 RunPod에서 이 브랜치를 clone해야 하므로 실행 전에 `git push -u origin exp/baseline-seed-robustness`를 한 번 한다.
-합칠 때는 `main`에 직접 병합하지 말고 PR로 올려 diff가 위 세 경로뿐인지 확인한다(기존 파일 수정이 없어 충돌 없음).
+최종 정리 때 다른 실험 브랜치와 함께 팀 통합 PR 하나로 `main`에 병합했다.
 
 ---
 
