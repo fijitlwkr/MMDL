@@ -11,3 +11,4 @@
 
 - `RUN_NOTES.md`: 실행 기록(HF에서 가져옴).
 - 원본 raw·채점 결과: HF `MMDL-team4/hypA-eval-raw` `test_g100/` (비공개).
+- 채점 요약 원본 `REPORT.md`, `mmmu_summary.json`, `preparation_budget.json`, `summary.json`: HF `MMDL-team4/hypA-eval-raw` rev `b520a516` `test_g100/summary/`에서 그대로 가져옴.

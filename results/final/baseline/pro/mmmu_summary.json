@@ -1,0 +1,331 @@
+{
+  "source_sha256": "a4ab2146db83468e7f9583cb2cd801ab1b12b8c5c7672f976fb0c26bdabfd143",
+  "overall": {
+    "total": 1730,
+    "complete": 1730,
+    "pending": 0,
+    "correct": 607,
+    "incorrect": 1123,
+    "extraction_failures": 73,
+    "accuracy": 0.3508670520231214
+  },
+  "by_subject": {
+    "Accounting": {
+      "total": 58,
+      "complete": 58,
+      "pending": 0,
+      "correct": 28,
+      "incorrect": 30,
+      "extraction_failures": 0,
+      "accuracy": 0.4827586206896552
+    },
+    "Agriculture": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 15,
+      "incorrect": 45,
+      "extraction_failures": 7,
+      "accuracy": 0.25
+    },
+    "Architecture_and_Engineering": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 12,
+      "incorrect": 48,
+      "extraction_failures": 1,
+      "accuracy": 0.2
+    },
+    "Art": {
+      "total": 53,
+      "complete": 53,
+      "pending": 0,
+      "correct": 18,
+      "incorrect": 35,
+      "extraction_failures": 11,
+      "accuracy": 0.33962264150943394
+    },
+    "Art_Theory": {
+      "total": 55,
+      "complete": 55,
+      "pending": 0,
+      "correct": 24,
+      "incorrect": 31,
+      "extraction_failures": 7,
+      "accuracy": 0.43636363636363634
+    },
+    "Basic_Medical_Science": {
+      "total": 52,
+      "complete": 52,
+      "pending": 0,
+      "correct": 21,
+      "incorrect": 31,
+      "extraction_failures": 1,
+      "accuracy": 0.40384615384615385
+    },
+    "Biology": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 17,
+      "incorrect": 42,
+      "extraction_failures": 1,
+      "accuracy": 0.288135593220339
+    },
+    "Chemistry": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 15,
+      "incorrect": 45,
+      "extraction_failures": 4,
+      "accuracy": 0.25
+    },
+    "Clinical_Medicine": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 18,
+      "incorrect": 41,
+      "extraction_failures": 0,
+      "accuracy": 0.3050847457627119
+    },
+    "Computer_Science": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 26,
+      "incorrect": 34,
+      "extraction_failures": 1,
+      "accuracy": 0.43333333333333335
+    },
+    "Design": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 28,
+      "incorrect": 32,
+      "extraction_failures": 6,
+      "accuracy": 0.4666666666666667
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 12,
+      "incorrect": 48,
+      "extraction_failures": 1,
+      "accuracy": 0.2
+    },
+    "Economics": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 38,
+      "incorrect": 21,
+      "extraction_failures": 0,
+      "accuracy": 0.6440677966101694
+    },
+    "Electronics": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 8,
+      "incorrect": 52,
+      "extraction_failures": 3,
+      "accuracy": 0.13333333333333333
+    },
+    "Energy_and_Power": {
+      "total": 58,
+      "complete": 58,
+      "pending": 0,
+      "correct": 13,
+      "incorrect": 45,
+      "extraction_failures": 1,
+      "accuracy": 0.22413793103448276
+    },
+    "Finance": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 29,
+      "incorrect": 31,
+      "extraction_failures": 0,
+      "accuracy": 0.48333333333333334
+    },
+    "Geography": {
+      "total": 52,
+      "complete": 52,
+      "pending": 0,
+      "correct": 18,
+      "incorrect": 34,
+      "extraction_failures": 5,
+      "accuracy": 0.34615384615384615
+    },
+    "History": {
+      "total": 56,
+      "complete": 56,
+      "pending": 0,
+      "correct": 25,
+      "incorrect": 31,
+      "extraction_failures": 0,
+      "accuracy": 0.44642857142857145
+    },
+    "Literature": {
+      "total": 52,
+      "complete": 52,
+      "pending": 0,
+      "correct": 25,
+      "incorrect": 27,
+      "extraction_failures": 3,
+      "accuracy": 0.4807692307692308
+    },
+    "Manage": {
+      "total": 50,
+      "complete": 50,
+      "pending": 0,
+      "correct": 16,
+      "incorrect": 34,
+      "extraction_failures": 3,
+      "accuracy": 0.32
+    },
+    "Marketing": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 34,
+      "incorrect": 25,
+      "extraction_failures": 0,
+      "accuracy": 0.576271186440678
+    },
+    "Materials": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 11,
+      "incorrect": 49,
+      "extraction_failures": 1,
+      "accuracy": 0.18333333333333332
+    },
+    "Math": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 19,
+      "incorrect": 41,
+      "extraction_failures": 2,
+      "accuracy": 0.31666666666666665
+    },
+    "Mechanical_Engineering": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 9,
+      "incorrect": 50,
+      "extraction_failures": 0,
+      "accuracy": 0.15254237288135594
+    },
+    "Music": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 14,
+      "incorrect": 46,
+      "extraction_failures": 5,
+      "accuracy": 0.23333333333333334
+    },
+    "Pharmacy": {
+      "total": 57,
+      "complete": 57,
+      "pending": 0,
+      "correct": 19,
+      "incorrect": 38,
+      "extraction_failures": 4,
+      "accuracy": 0.3333333333333333
+    },
+    "Physics": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 19,
+      "incorrect": 41,
+      "extraction_failures": 4,
+      "accuracy": 0.31666666666666665
+    },
+    "Psychology": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 21,
+      "incorrect": 39,
+      "extraction_failures": 0,
+      "accuracy": 0.35
+    },
+    "Public_Health": {
+      "total": 58,
+      "complete": 58,
+      "pending": 0,
+      "correct": 32,
+      "incorrect": 26,
+      "extraction_failures": 0,
+      "accuracy": 0.5517241379310345
+    },
+    "Sociology": {
+      "total": 54,
+      "complete": 54,
+      "pending": 0,
+      "correct": 23,
+      "incorrect": 31,
+      "extraction_failures": 2,
+      "accuracy": 0.42592592592592593
+    }
+  },
+  "by_type": {
+    "multiple-choice": {
+      "total": 1730,
+      "complete": 1730,
+      "pending": 0,
+      "correct": 607,
+      "incorrect": 1123,
+      "extraction_failures": 73,
+      "accuracy": 0.3508670520231214
+    }
+  },
+  "by_finish": {
+    "length": {
+      "total": 263,
+      "complete": 263,
+      "pending": 0,
+      "correct": 36,
+      "incorrect": 227,
+      "extraction_failures": 7,
+      "accuracy": 0.13688212927756654
+    },
+    "stop": {
+      "total": 1467,
+      "complete": 1467,
+      "pending": 0,
+      "correct": 571,
+      "incorrect": 896,
+      "extraction_failures": 66,
+      "accuracy": 0.3892297205180641
+    }
+  },
+  "by_route": {
+    "mmmu_rule_no_length_gate": {
+      "total": 1730,
+      "complete": 1730,
+      "pending": 0,
+      "correct": 607,
+      "incorrect": 1123,
+      "extraction_failures": 73,
+      "accuracy": 0.3508670520231214
+    }
+  },
+  "macro_accuracy": 0.35246107968557416,
+  "policy": "MMMU rules; random fallback disabled; failures incorrect; no Judge; no length gate",
+  "serialized_gold_adaptations": [],
+  "random_fallback_blocked": 73,
+  "api_calls": 0
+}

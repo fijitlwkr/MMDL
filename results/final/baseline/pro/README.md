@@ -12,3 +12,4 @@
 
 - `summary.json`: 채점 요약.
 - 원본 raw·채점 결과: HF `MMDL-team4/mmmu-pro-eval-raw` `baseline/standard/` (비공개).
+- 채점 요약 원본 `REPORT.md`, `mmmu_summary.json`, `preparation_budget.json`, `summary.json`: HF `MMDL-team4/mmmu-pro-eval-raw` rev `b658984f` `baseline/standard/scoring/`에서 그대로 가져옴.
