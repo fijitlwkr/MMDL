@@ -1,5 +1,5 @@
 param(
-    [string]$Python = 'C:\Users\brain\anaconda3\python.exe',
+    [string]$Python = 'python',
     [string]$ScoringRoot = ''
 )
 $ErrorActionPreference = 'Stop'

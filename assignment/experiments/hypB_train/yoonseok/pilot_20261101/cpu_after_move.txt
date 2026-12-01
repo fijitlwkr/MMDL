@@ -1,4 +1,4 @@
-[INFO:swift] Successfully registered `C:\Users\brain\Documents\ChatGPT\MMDL\work\train_B_20261031\.venv\Lib\site-packages\swift\llm\dataset\data\dataset_info.json`.
+[INFO:swift] Successfully registered `<MMDL_ROOT>\work\train_B_20261031\.venv\Lib\site-packages\swift\llm\dataset\data\dataset_info.json`.
 `torch_dtype` is deprecated! Use `dtype` instead!
 [INFO:swift] Setting torch_dtype: torch.float32
 [WARNING:swift] Please install the package: `pip install "decord" -U`.
