@@ -1,0 +1,423 @@
+{
+  "source_path": "input/raw.jsonl",
+  "source_sha256": "a4ab2146db83468e7f9583cb2cd801ab1b12b8c5c7672f976fb0c26bdabfd143",
+  "policy_id": "hybrid100_mc_qwen_ab_open_no_length_gate_v2",
+  "judge_settings": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 3407,
+    "max_tokens": 8
+  },
+  "overall": {
+    "total": 1730,
+    "complete": 1730,
+    "pending": 0,
+    "correct": 926,
+    "incorrect": 804,
+    "extraction_failures": 73,
+    "accuracy": 0.5352601156069364
+  },
+  "by_subject": {
+    "Accounting": {
+      "total": 58,
+      "complete": 58,
+      "pending": 0,
+      "correct": 43,
+      "incorrect": 15,
+      "extraction_failures": 3,
+      "accuracy": 0.7413793103448276
+    },
+    "Agriculture": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 18,
+      "incorrect": 42,
+      "extraction_failures": 0,
+      "accuracy": 0.3
+    },
+    "Architecture_and_Engineering": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 25,
+      "incorrect": 35,
+      "extraction_failures": 10,
+      "accuracy": 0.4166666666666667
+    },
+    "Art": {
+      "total": 53,
+      "complete": 53,
+      "pending": 0,
+      "correct": 31,
+      "incorrect": 22,
+      "extraction_failures": 0,
+      "accuracy": 0.5849056603773585
+    },
+    "Art_Theory": {
+      "total": 55,
+      "complete": 55,
+      "pending": 0,
+      "correct": 37,
+      "incorrect": 18,
+      "extraction_failures": 0,
+      "accuracy": 0.6727272727272727
+    },
+    "Basic_Medical_Science": {
+      "total": 52,
+      "complete": 52,
+      "pending": 0,
+      "correct": 28,
+      "incorrect": 24,
+      "extraction_failures": 0,
+      "accuracy": 0.5384615384615384
+    },
+    "Biology": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 23,
+      "incorrect": 36,
+      "extraction_failures": 3,
+      "accuracy": 0.3898305084745763
+    },
+    "Chemistry": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 30,
+      "incorrect": 30,
+      "extraction_failures": 0,
+      "accuracy": 0.5
+    },
+    "Clinical_Medicine": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 24,
+      "incorrect": 35,
+      "extraction_failures": 1,
+      "accuracy": 0.4067796610169492
+    },
+    "Computer_Science": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 31,
+      "incorrect": 29,
+      "extraction_failures": 3,
+      "accuracy": 0.5166666666666667
+    },
+    "Design": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 37,
+      "incorrect": 23,
+      "extraction_failures": 1,
+      "accuracy": 0.6166666666666667
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 12,
+      "incorrect": 48,
+      "extraction_failures": 0,
+      "accuracy": 0.2
+    },
+    "Economics": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 45,
+      "incorrect": 14,
+      "extraction_failures": 0,
+      "accuracy": 0.7627118644067796
+    },
+    "Electronics": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 38,
+      "incorrect": 22,
+      "extraction_failures": 6,
+      "accuracy": 0.6333333333333333
+    },
+    "Energy_and_Power": {
+      "total": 58,
+      "complete": 58,
+      "pending": 0,
+      "correct": 27,
+      "incorrect": 31,
+      "extraction_failures": 10,
+      "accuracy": 0.46551724137931033
+    },
+    "Finance": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 43,
+      "incorrect": 17,
+      "extraction_failures": 2,
+      "accuracy": 0.7166666666666667
+    },
+    "Geography": {
+      "total": 52,
+      "complete": 52,
+      "pending": 0,
+      "correct": 27,
+      "incorrect": 25,
+      "extraction_failures": 2,
+      "accuracy": 0.5192307692307693
+    },
+    "History": {
+      "total": 56,
+      "complete": 56,
+      "pending": 0,
+      "correct": 34,
+      "incorrect": 22,
+      "extraction_failures": 0,
+      "accuracy": 0.6071428571428571
+    },
+    "Literature": {
+      "total": 52,
+      "complete": 52,
+      "pending": 0,
+      "correct": 35,
+      "incorrect": 17,
+      "extraction_failures": 0,
+      "accuracy": 0.6730769230769231
+    },
+    "Manage": {
+      "total": 50,
+      "complete": 50,
+      "pending": 0,
+      "correct": 27,
+      "incorrect": 23,
+      "extraction_failures": 0,
+      "accuracy": 0.54
+    },
+    "Marketing": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 45,
+      "incorrect": 14,
+      "extraction_failures": 1,
+      "accuracy": 0.7627118644067796
+    },
+    "Materials": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 23,
+      "incorrect": 37,
+      "extraction_failures": 6,
+      "accuracy": 0.38333333333333336
+    },
+    "Math": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 37,
+      "incorrect": 23,
+      "extraction_failures": 2,
+      "accuracy": 0.6166666666666667
+    },
+    "Mechanical_Engineering": {
+      "total": 59,
+      "complete": 59,
+      "pending": 0,
+      "correct": 20,
+      "incorrect": 39,
+      "extraction_failures": 8,
+      "accuracy": 0.3389830508474576
+    },
+    "Music": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 12,
+      "incorrect": 48,
+      "extraction_failures": 10,
+      "accuracy": 0.2
+    },
+    "Pharmacy": {
+      "total": 57,
+      "complete": 57,
+      "pending": 0,
+      "correct": 35,
+      "incorrect": 22,
+      "extraction_failures": 2,
+      "accuracy": 0.6140350877192983
+    },
+    "Physics": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 36,
+      "incorrect": 24,
+      "extraction_failures": 1,
+      "accuracy": 0.6
+    },
+    "Psychology": {
+      "total": 60,
+      "complete": 60,
+      "pending": 0,
+      "correct": 32,
+      "incorrect": 28,
+      "extraction_failures": 0,
+      "accuracy": 0.5333333333333333
+    },
+    "Public_Health": {
+      "total": 58,
+      "complete": 58,
+      "pending": 0,
+      "correct": 44,
+      "incorrect": 14,
+      "extraction_failures": 2,
+      "accuracy": 0.7586206896551724
+    },
+    "Sociology": {
+      "total": 54,
+      "complete": 54,
+      "pending": 0,
+      "correct": 27,
+      "incorrect": 27,
+      "extraction_failures": 0,
+      "accuracy": 0.5
+    }
+  },
+  "by_type": {
+    "multiple-choice": {
+      "total": 1730,
+      "complete": 1730,
+      "pending": 0,
+      "correct": 926,
+      "incorrect": 804,
+      "extraction_failures": 73,
+      "accuracy": 0.5352601156069364
+    }
+  },
+  "by_finish": {
+    "length": {
+      "total": 263,
+      "complete": 263,
+      "pending": 0,
+      "correct": 59,
+      "incorrect": 204,
+      "extraction_failures": 71,
+      "accuracy": 0.22433460076045628
+    },
+    "stop": {
+      "total": 1467,
+      "complete": 1467,
+      "pending": 0,
+      "correct": 867,
+      "incorrect": 600,
+      "extraction_failures": 2,
+      "accuracy": 0.591002044989775
+    }
+  },
+  "by_route": {
+    "auto": {
+      "total": 1217,
+      "complete": 1217,
+      "pending": 0,
+      "correct": 727,
+      "incorrect": 490,
+      "extraction_failures": 0,
+      "accuracy": 0.5973705834018077
+    },
+    "judge_conflict": {
+      "total": 3,
+      "complete": 3,
+      "pending": 0,
+      "correct": 0,
+      "incorrect": 3,
+      "extraction_failures": 0,
+      "accuracy": 0.0
+    },
+    "judge_rule_failure": {
+      "total": 510,
+      "complete": 510,
+      "pending": 0,
+      "correct": 199,
+      "incorrect": 311,
+      "extraction_failures": 73,
+      "accuracy": 0.39019607843137255
+    }
+  },
+  "macro_accuracy": 0.5369815877533735,
+  "automatic_count": 1217,
+  "judge_count": 513,
+  "response_count": 513,
+  "judge_usage": {
+    "prompt_tokens": 2305347,
+    "completion_tokens": 542,
+    "total_tokens": 2305889,
+    "cached_tokens": 0,
+    "uncached_prompt_tokens": 2305347
+  },
+  "price_per_million_usd": {
+    "input": 0.4,
+    "cached_input": 0.1,
+    "output": 1.6
+  },
+  "estimated_recorded_response_cost_usd": 0.923006,
+  "judge_raw_outputs": {
+    "Z": 69,
+    "J": 27,
+    "E": 31,
+    "B": 50,
+    "H": 33,
+    "A": 93,
+    "C": 54,
+    "D": 60,
+    "I": 27,
+    "G": 31,
+    "The computed interior angles sum to 540": 1,
+    "F": 32,
+    "The detailed analysis shows that the DFS forest": 1,
+    "L": 1,
+    "F\n\nExplanation:\n\nThe answer corresponds to": 1,
+    "I see that the answer is a detailed": 1,
+    "E.": 1
+  },
+  "raw_z_outputs": 69,
+  "judge_response_finish_reasons": {
+    "stop": 509,
+    "length": 4
+  },
+  "api_attempt_events": {
+    "started": 513,
+    "received": 513
+  },
+  "max_new_tokens_values": [
+    8192
+  ],
+  "judge_mc_more_than_four_choices": 454,
+  "input_file_sha256": {
+    "manifest.json": "748f9be60b81328b76cb8547218de6c03b689d1ac56d10ba773f0c7342a1286b",
+    "items.jsonl": "524f00fe101cede168e2d507f4f5ca6ec4ac6fd0ffc88df285dce8f3817d439c",
+    "requests.jsonl": "cd005330b2c230a1a03932ae0fe377f2c762d3967d49c2db754d4a46d771ad26",
+    "responses.jsonl": "3e478da4cc90d5baa414a6b0b21920450f98bbc23ea46c918d4e05628604f4d0",
+    "api_attempts.jsonl": "7fe0de0af0cfca7d9412ece2e79462e972c10672b8dd153e53e9f2dba3d8f703"
+  },
+  "mmmu_diagnostic": {
+    "overall": {
+      "total": 1730,
+      "complete": 1730,
+      "pending": 0,
+      "correct": 607,
+      "incorrect": 1123,
+      "extraction_failures": 73,
+      "accuracy": 0.3508670520231214
+    },
+    "policy": "MMMU rules; random fallback disabled; failures incorrect; no Judge; no length gate"
+  },
+  "aggregation_api_calls": 0,
+  "raw_unchanged": true
+}
