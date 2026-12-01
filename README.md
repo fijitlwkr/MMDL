@@ -77,7 +77,8 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | 폴더 | 내용 | 담당 (GitHub) |
 |---|---|---|
 | `experiments/baseline-seed-robustness/` | baseline seed 흔들림 | fijitlwkr |
-| `experiments/error-analysis/` | baseline 오답 분석 | OnlyDev321 |
+| `experiments/error-analysis/` (스크립트·가이드) | baseline 오답 분석 | fijitlwkr |
+| `experiments/error-analysis/results/` | 오답 라벨·교차 검수 결과 | fijitlwkr, OnlyDev321, jun, codezerodone (공동) |
 | `experiments/hypA-eval/`, `hypA-rl-bench/`, `hypA-omr-data/` | 가설 A SFT·GRPO·데이터 준비 | jun |
 | `experiments/hypB-data/data/` | 가설 B SFT 데이터 구성 | codezerodone |
 | `experiments/hypB-data/train/jinho/`, `eval/jinho/` | 가설 B SFT 학습·평가 | OnlyDev321 |

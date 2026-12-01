@@ -5,7 +5,7 @@
 # So each arm is scored independently; one failing arm does not stop the others.
 #
 #   export OPENAI_API_KEY=sk-...
-#   bash experiments/baseline_seed_robustness/score_runs.sh --src <downloaded pack dir> --dest experiments/baseline-seed-robustness/results [--include_existing] [--no_judge]
+#   bash experiments/baseline-seed-robustness/score_runs.sh --src <downloaded pack dir> --dest experiments/baseline-seed-robustness/results [--include_existing] [--no_judge]
 #
 # --include_existing adds, with NO GPU: rep_draft + rep_new_output (the two earlier same-seed 8192 runs already in the repo)
 #                     and rescore_baseline (same raw as the submission, fresh Judge calls = Judge-noise control).

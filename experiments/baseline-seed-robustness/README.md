@@ -1,6 +1,6 @@
 # Baseline seed robustness (추가 실험) — v2, 중복 제거판
 
-> **상태: 과제 제출 이후의 추가 실험. `main`에는 병합하지 않는다.** 제안발표(10/6~7)에서 "추가 실험"으로 언급하는 용도.
+> **상태: 과제 제출 이후의 추가 실험. 최종 정리 때 결과와 함께 `main`에 병합했다.** 제안발표(10/6~7)에서 "추가 실험"으로 언급하는 용도.
 > 질문: **제출 baseline 66.67% (600/900, sampling seed 3407)는 운 좋은 한 번의 추출이었나?**
 
 모든 파일은 **신규 파일**이다. 기존 파일(`code/`, `results/mmmu_team_baseline/`, `assignment/`)은 수정하지 않으며,
@@ -29,7 +29,7 @@ git checkout -b exp/baseline-seed-robustness   # README Branch Naming 규칙: <t
 이 브랜치에서 추가되는 경로는 아래 세 곳뿐이다. 그 밖의 변경이 보이면 실수다.
 
 ```
-experiments/baseline_seed_robustness/      # 스크립트·문서 (이 폴더)
+experiments/baseline-seed-robustness/      # 스크립트·문서 (이 폴더)
 experiments/baseline-seed-robustness/results/          # 실행 결과 (arm별 하위 폴더 + analysis/)
 reports/baseline_seed_robustness.md        # 발표용 정리 (분석 후 작성)
 ```
@@ -160,7 +160,7 @@ python --version                                # 정확히 Python 3.12.3
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader   # RTX 4090 / 24GB급 / 드라이버 570 이상
 df -h /workspace | tail -1                      # 여유 40GB 이상 (게이트 하한 20GB)
 command -v tmux runpodctl; echo "POD_ID=${RUNPOD_POD_ID:-unset}"
-python experiments/baseline_seed_robustness/make_seed_config.py --out /tmp/c.yaml --sampling-seed 42 --engine-seed 3407 && cat /tmp/c.diff.json
+python experiments/baseline-seed-robustness/make_seed_config.py --out /tmp/c.yaml --sampling-seed 42 --engine-seed 3407 && cat /tmp/c.diff.json
 ```
 
 | 결과 | 조치 |
@@ -177,8 +177,8 @@ python experiments/baseline_seed_robustness/make_seed_config.py --out /tmp/c.yam
 ```bash
 tmux new -s seed
 export HF_HOME=/workspace/.cache/huggingface
-chmod +x experiments/baseline_seed_robustness/*.sh
-bash experiments/baseline_seed_robustness/run_all.sh --tier 1 --install --stop_grace_min 30
+chmod +x experiments/baseline-seed-robustness/*.sh
+bash experiments/baseline-seed-robustness/run_all.sh --tier 1 --install --stop_grace_min 30
 ```
 
 - `--install`: pip 설치 + 모델·데이터셋 다운로드 (**첫 실행에만**).
@@ -220,7 +220,7 @@ tar czf /workspace/pack.tgz -C /workspace/seedexp/pack . && ls -la /workspace/pa
 1. `ALL ARMS FINISHED`가 보이면 마지막 `pack.tgz`를 내려받는다 (약 1분).
 2. 로컬에서 마지막 arm만 채점(약 9분) → `analyze.py` → 마지막 줄의 **Pre-registered triggers** 확인.
 3. **둘 다 "not needed"** → 즉시 Pod를 **Terminate**한다 (Stop은 디스크 요금이 계속 나갈 수 있음. 요금은 콘솔에서 확인).
-4. **Tier 2가 "RUN"** → 같은 tmux에서 `Ctrl+C`로 안전망 타이머를 끊고 곧바로 `bash experiments/baseline_seed_robustness/run_all.sh --tier 2 --stop_grace_min 30` (**재설치 없음**). Tier 3이면 `--tier 3`.
+4. **Tier 2가 "RUN"** → 같은 tmux에서 `Ctrl+C`로 안전망 타이머를 끊고 곧바로 `bash experiments/baseline-seed-robustness/run_all.sh --tier 2 --stop_grace_min 30` (**재설치 없음**). Tier 3이면 `--tier 3`.
 5. 30분 안에 판정을 못 하면 Pod가 자동 정지된다. Tier 2/3이 필요해지면 새로 시작해야 하며(설치 포함 15~30분 재발생 가능, 정지된 Pod가 같은 GPU를 다시 잡는다는 보장도 없음, container 디스크의 pip 패키지가 유지되는지도 미확인) `--install`을 다시 붙인다.
 
 ### H. 문제가 생겼을 때
@@ -255,17 +255,17 @@ git checkout exp/baseline-seed-robustness        # 로컬 clone, 레포 루트�
 
 # (1) Pod 시작 직후: 기존 3건 채점. GPU와 무관하므로 Pod 생성 대기 중에도 돌릴 수 있고,
 #     Judge 경로(키·API)가 실제로 동작하는지도 미리 검증된다. 약 27분, 약 $1.5
-bash experiments/baseline_seed_robustness/score_runs.sh --include_existing --dest experiments/baseline-seed-robustness/results
+bash experiments/baseline-seed-robustness/score_runs.sh --include_existing --dest experiments/baseline-seed-robustness/results
 
 # (2) arm이 내려올 때마다 (pack.tgz를 풀어서 그 폴더를 --src로). 이미 채점된 arm은 건너뛴다
 mkdir -p /tmp/pack_dl && tar xzf pack.tgz -C /tmp/pack_dl
-bash experiments/baseline_seed_robustness/score_runs.sh --src /tmp/pack_dl --dest experiments/baseline-seed-robustness/results
+bash experiments/baseline-seed-robustness/score_runs.sh --src /tmp/pack_dl --dest experiments/baseline-seed-robustness/results
 
 # (3) 분석 (마지막 줄이 Tier 2/3 판정)
-python experiments/baseline_seed_robustness/analyze.py
+python experiments/baseline-seed-robustness/analyze.py
 
 # (4) 커밋·push (main이 아닌 브랜치)
-git add experiments/baseline-seed-robustness/results experiments/baseline_seed_robustness
+git add experiments/baseline-seed-robustness/results experiments/baseline-seed-robustness
 git commit -m "eval(seed): baseline seed robustness runs and analysis"
 git push -u origin exp/baseline-seed-robustness
 ```

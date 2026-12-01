@@ -3,9 +3,9 @@
 # off the pod, because the Judge calls are sequential (~345 per arm) and would keep the GPU idle (billed).
 # Run from the repo root on branch exp/baseline-seed-robustness. Never modifies code/.
 #
-#   bash experiments/baseline_seed_robustness/run_all.sh --tier 1 --install      # required arms
-#   bash experiments/baseline_seed_robustness/run_all.sh --tier 2                # only if the Tier-2 trigger fires
-#   bash experiments/baseline_seed_robustness/run_all.sh --tier 3                # only if the Tier-3 trigger fires
+#   bash experiments/baseline-seed-robustness/run_all.sh --tier 1 --install      # required arms
+#   bash experiments/baseline-seed-robustness/run_all.sh --tier 2                # only if the Tier-2 trigger fires
+#   bash experiments/baseline-seed-robustness/run_all.sh --tier 3                # only if the Tier-3 trigger fires
 #   add  --stop_grace_min N   -> safety net: N minutes after the LAST arm, the pod is stopped via runpodctl (only if
 #                                runpodctl and RUNPOD_POD_ID exist; otherwise a loud warning says it was NOT stopped).
 #   Each finished arm is packed immediately into $WORK/pack so it can be downloaded while the next arm still runs.
@@ -13,7 +13,7 @@
 # Arm = name:sampling_seed:engine_seed.  Baseline (submitted) = sampling 3407 / engine 3407.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-EXP="$REPO/experiments/baseline_seed_robustness"
+EXP="$REPO/experiments/baseline-seed-robustness"
 WORK="${WORK:-/workspace/seedexp}"
 export HF_HOME="${HF_HOME:-/workspace/.cache/huggingface}"
 DATA_ROOT="${DATA_ROOT:-/workspace/.cache/hf_datasets}"
