@@ -98,15 +98,73 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 
 ## 재현
 
+### 0. 평가할 모델 준비
+
+| 모델 | 준비 |
+|---|---|
+| baseline | `Qwen/Qwen3-VL-4B-Instruct` rev `ebb281ec70b05090aa6165b016eac8ec08e71b17` 그대로 |
+| A_best | baseline + `MMDL-team4/hypA-grpo-step100-ckpt`의 `step100/` adapter를 병합 |
+| B_best | baseline + `MMDL-team4/hypB-d3e1-dpo` adapter를 병합 |
+
+adapter 병합은 test 패키지의 병합 스크립트를 쓴다 (PEFT 0.17.1 환경). base·adapter 해시를 확인하고 병합본 해시를 기록한다.
+
 ```bash
-# MMMU validation (baseline 파이프라인)
-HF_HOME=<HF_CACHE_DIR> bash code/run_mmmu_eval.sh --install --out <OUT_DIR> --data_root <HF_DATASETS_DIR> [--model_path <체크포인트>]
+cd experiments/mmmu-test-eval
+python scripts/test_merge_adapter.py --base <BASE_DIR> --adapter <ADAPTER_DIR> --out <MERGED_DIR> \
+  --base-sha256 <BASE_SHARD1_SHA> <BASE_SHARD2_SHA> --adapter-sha256 <ADAPTER_SHA>
 ```
 
-- MMMU test: [`experiments/mmmu-test-eval/README.md`](experiments/mmmu-test-eval/README.md)
-- MMMU-Pro: [`experiments/mmmu-pro-eval/PRO_README.md`](experiments/mmmu-pro-eval/PRO_README.md)
+### 1. MMMU validation (900문항)
 
-Judge 채점에는 `OPENAI_API_KEY`가 필요하다. 키 없이 baseline 점수만 재계산하는 방법은 [results/mmmu_team_baseline/README.md](results/mmmu_team_baseline/README.md)에 있다.
+```bash
+HF_HOME=<HF_CACHE_DIR> bash code/run_mmmu_eval.sh --install --out <OUT_DIR> --data_root <HF_DATASETS_DIR> [--model_path <MERGED_DIR>]
+```
+
+`--model_path`를 빼면 baseline을 평가한다.
+
+### 2. MMMU test (10,500문항)
+
+`experiments/mmmu-test-eval/` 안에서 실행한다. RTX 4090 1장 약 12시간, 2장 약 6시간.
+
+```bash
+cd experiments/mmmu-test-eval
+export HF_HOME=<HF_CACHE_DIR> MODEL=<MODEL_DIR> DATA_CACHE=<HF_DATASETS_DIR> OUTPUT_ROOT=<OUT_DIR> GPU_COUNT=1   # 2장이면 2
+
+bash scripts/setup_test_generation.sh code "${OUTPUT_ROOT}-environment"
+python code/preflight.py --config code/config_test.yaml --model_path "$MODEL" --data_root "$DATA_CACHE" --out "${OUTPUT_ROOT}-preflight"
+bash scripts/run_test_dual.sh smoke code code/config_test.yaml "$MODEL" "$DATA_CACHE" "$OUTPUT_ROOT" "$GPU_COUNT"
+bash scripts/run_test_dual.sh full  code code/config_test.yaml "$MODEL" "$DATA_CACHE" "$OUTPUT_ROOT" "$GPU_COUNT"
+python scripts/prepare_test_scoring.py --code code --config code/config_test.yaml --raw "$OUTPUT_ROOT/full/raw.jsonl" --out <SCORING_DIR>
+bash scripts/run_test_judge.sh code <SCORING_DIR>
+```
+
+- preflight에서 10,500행, 검증 실패 0, 프롬프트 길이 초과 0을 확인한 뒤 생성한다.
+- `prepare_test_scoring.py`는 네트워크 없이 Judge 요청 수와 예상 비용만 출력한다. Judge는 그다음 따로 실행한다.
+
+### 3. MMMU-Pro standard 10지선다 (1,730문항)
+
+`experiments/mmmu-pro-eval/` 안에서 실행한다. RTX 4090 1장.
+
+```bash
+cd experiments/mmmu-pro-eval
+export HF_HOME=<HF_CACHE_DIR> MODEL=<MODEL_DIR> DATA_CACHE=<HF_DATASETS_DIR> OUTPUT_ROOT=<OUT_DIR>
+
+bash scripts/setup_test_generation.sh code <RECORDS_DIR>/environment
+python code/preflight.py --config code/config_pro.yaml --model_path "$MODEL" --data_root "$DATA_CACHE" --out <RECORDS_DIR>/preflight
+bash scripts/run_pro.sh smoke code code/config_pro.yaml "$MODEL" "$DATA_CACHE" "$OUTPUT_ROOT"
+bash scripts/run_pro.sh full  code code/config_pro.yaml "$MODEL" "$DATA_CACHE" "$OUTPUT_ROOT"
+python scripts/prepare_test_scoring.py --code code --config code/config_pro.yaml --raw "$OUTPUT_ROOT/full/raw.jsonl" --out <SCORING_DIR> --expect-total 1730
+bash scripts/run_test_judge.sh code <SCORING_DIR>
+```
+
+- 데이터는 한 번 받은 뒤 `HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1`로 실행한다. preflight에서 1,730행을 확인한다.
+- `Final Answer` 문자 범위를 A~L로 넓힌 것 외에는 test 패키지와 같다 (변경 내역: [`PRO_CHANGES.md`](experiments/mmmu-pro-eval/PRO_CHANGES.md)).
+
+### 채점·재현 시 주의
+
+- Judge 채점에는 `OPENAI_API_KEY`가 필요하다 (유료). 키는 실행 중 숨김 입력으로 넣는다. 키 없이 baseline validation 점수만 재계산하는 방법은 [results/mmmu_team_baseline/README.md](results/mmmu_team_baseline/README.md)에 있다.
+- 같은 seed여도 vLLM 출력은 완전히 같지 않아 몇 문항 차이가 날 수 있다. 정확한 비교는 `results/final/`의 요약과 HF에 둔 raw로 한다.
+- 단계별 세부 설명: [`experiments/mmmu-test-eval/README.md`](experiments/mmmu-test-eval/README.md), [`experiments/mmmu-pro-eval/PRO_README.md`](experiments/mmmu-pro-eval/PRO_README.md)
 
 ---
 
