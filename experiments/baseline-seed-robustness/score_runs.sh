@@ -5,14 +5,14 @@
 # So each arm is scored independently; one failing arm does not stop the others.
 #
 #   export OPENAI_API_KEY=sk-...
-#   bash experiments/baseline_seed_robustness/score_runs.sh --src <downloaded pack dir> --dest results/baseline_seed_robustness [--include_existing] [--no_judge]
+#   bash experiments/baseline_seed_robustness/score_runs.sh --src <downloaded pack dir> --dest experiments/baseline-seed-robustness/results [--include_existing] [--no_judge]
 #
 # --include_existing adds, with NO GPU: rep_draft + rep_new_output (the two earlier same-seed 8192 runs already in the repo)
 #                     and rescore_baseline (same raw as the submission, fresh Judge calls = Judge-noise control).
 # --no_judge          offline "prepare" only (validates raw, MMMU-rule score; hybrid score stays pending).
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; EXP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC=""; DEST="$REPO/results/baseline_seed_robustness"; EXISTING=0; JUDGE=1
+SRC=""; DEST="$REPO/experiments/baseline-seed-robustness/results"; EXISTING=0; JUDGE=1
 while (($#)); do case "$1" in
   --src) SRC="$2"; shift 2;; --dest) DEST="$2"; shift 2;;
   --include_existing) EXISTING=1; shift;; --no_judge) JUDGE=0; shift;;

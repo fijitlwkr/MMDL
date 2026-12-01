@@ -15,7 +15,7 @@ export XDG_CACHE_HOME=/workspace/cache PIP_CACHE_DIR=/workspace/pip_cache TMPDIR
 export TRITON_CACHE_DIR=/workspace/triton_cache CUDA_CACHE_PATH=/workspace/cuda_cache
 export PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false
 
-TRAIN_DIR="$ROOT/assignment/experiments/hypB_train/jinho"
+TRAIN_DIR="$ROOT/experiments/hypB-data/train/jinho"
 EVAL_PY="$TRAIN_DIR/.venv-eval/bin/python"
 if [ ! -x "$EVAL_PY" ]; then
     EVAL_PY="python3.12"

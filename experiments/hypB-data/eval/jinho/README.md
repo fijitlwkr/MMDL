@@ -24,7 +24,7 @@ Toàn bộ quy trình chia làm 4 giai đoạn chính:
 
 ### 1. Thiết lập môi trường đánh giá:
 ```bash
-cd /workspace/MMDL/assignment/experiments/hypB_eval/jinho
+cd /workspace/MMDL/experiments/hypB-data/eval/jinho
 bash setup_gpu.sh
 ```
 

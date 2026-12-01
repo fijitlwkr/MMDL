@@ -70,7 +70,7 @@ adapter, 학습 설정, loss 기록·로그, 패키지 목록과 완료된 READM
 
 ## 결과 파일
 
-- full_E1_20261101/summary.json, full_E2_20261101/summary.json에 원본 모델·학습 시간·loss·검증 수치를 기록했다.
+- full_E1/summary.json, full_E2/summary.json에 원본 모델·학습 시간·loss·검증 수치를 기록했다.
 - 각 폴더의 train_log.txt, training_history.json, training_observations.json, train_args.json, trainer_state.json에 실행 기록이 있다.
 - validation.json과 merge_log.txt·vllm_log.txt에 병합·로딩 근거가 있다.
 - hf_upload.json과 HF_README.md에 업로드 커밋·파일 목록·모델 카드 기록이 있다.

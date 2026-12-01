@@ -1,6 +1,6 @@
 # 가설 A 결과 분석
 
-`analyze.py` 가 만든 파일이다. E0 는 baseline 시드 실험(seed 42/1234/2026), 나머지는 `results/hypA_eval/`.
+`analyze.py` 가 만든 파일이다. E0 는 baseline 시드 실험(seed 42/1234/2026), 나머지는 `experiments/hypA-eval/results/sft/`.
 
 ## 1. 정확도 (%)
 

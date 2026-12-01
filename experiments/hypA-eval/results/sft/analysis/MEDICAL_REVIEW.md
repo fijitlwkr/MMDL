@@ -3,7 +3,7 @@
 - 날짜: 2026-11-03
 - 대상: MMMU val 의료 5과목(Basic_Medical_Science, Clinical_Medicine, Diagnostics_and_Laboratory_Medicine, Pharmacy, Public_Health) 150문항 중, E0는 맞혔는데 E1(seed 42)은 틀린 21문항
   - E0: 팀 공식 baseline (`results/mmmu_team_baseline`, 66.67%). 이 검토만 이 실행을 기준으로 골랐다(`analysis/REPORT.md` 의 E0 는 시드 3개 평균)
-  - E1: `MMDL-team4/hypA-e1-matched-2k`, sampling seed 42 (`results/hypA_eval/e1_seed_42`, 63.00%)
+  - E1: `MMDL-team4/hypA-e1-matched-2k`, sampling seed 42 (`experiments/hypA-eval/results/sft/e1_seed_42`, 63.00%)
 - 확인한 것: E1 답에 보기를 따져보는 풀이 과정이 있는가. 정답 여부가 아니라 풀이의 유무만 본다.
 - 방법: 21문항 모두 E1 답 원문 전체와 E0 답 원문을 읽고 판정. 이미지는 보지 않았다(풀이 유무만 판단하므로).
 

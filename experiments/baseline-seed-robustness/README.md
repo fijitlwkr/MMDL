@@ -30,7 +30,7 @@ git checkout -b exp/baseline-seed-robustness   # README Branch Naming 규칙: <t
 
 ```
 experiments/baseline_seed_robustness/      # 스크립트·문서 (이 폴더)
-results/baseline_seed_robustness/          # 실행 결과 (arm별 하위 폴더 + analysis/)
+experiments/baseline-seed-robustness/results/          # 실행 결과 (arm별 하위 폴더 + analysis/)
 reports/baseline_seed_robustness.md        # 발표용 정리 (분석 후 작성)
 ```
 
@@ -255,17 +255,17 @@ git checkout exp/baseline-seed-robustness        # 로컬 clone, 레포 루트�
 
 # (1) Pod 시작 직후: 기존 3건 채점. GPU와 무관하므로 Pod 생성 대기 중에도 돌릴 수 있고,
 #     Judge 경로(키·API)가 실제로 동작하는지도 미리 검증된다. 약 27분, 약 $1.5
-bash experiments/baseline_seed_robustness/score_runs.sh --include_existing --dest results/baseline_seed_robustness
+bash experiments/baseline_seed_robustness/score_runs.sh --include_existing --dest experiments/baseline-seed-robustness/results
 
 # (2) arm이 내려올 때마다 (pack.tgz를 풀어서 그 폴더를 --src로). 이미 채점된 arm은 건너뛴다
 mkdir -p /tmp/pack_dl && tar xzf pack.tgz -C /tmp/pack_dl
-bash experiments/baseline_seed_robustness/score_runs.sh --src /tmp/pack_dl --dest results/baseline_seed_robustness
+bash experiments/baseline_seed_robustness/score_runs.sh --src /tmp/pack_dl --dest experiments/baseline-seed-robustness/results
 
 # (3) 분석 (마지막 줄이 Tier 2/3 판정)
 python experiments/baseline_seed_robustness/analyze.py
 
 # (4) 커밋·push (main이 아닌 브랜치)
-git add results/baseline_seed_robustness experiments/baseline_seed_robustness
+git add experiments/baseline-seed-robustness/results experiments/baseline_seed_robustness
 git commit -m "eval(seed): baseline seed robustness runs and analysis"
 git push -u origin exp/baseline-seed-robustness
 ```

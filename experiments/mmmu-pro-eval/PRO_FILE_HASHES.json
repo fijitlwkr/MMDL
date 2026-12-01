@@ -24,7 +24,7 @@
  "code/scoring/frozen/vendor/qwen_eval_utils.py": "bd1b3e6cf98fd3679cf5f8e7c0ddddc54469ee1af869ed3755b2539b5a7b190e",
  "code/scoring/frozen/vendor/VLMEvalKit-LICENSE": "5f0538b314b13e062d1fed3991ec1868cc71c49d0838cd7bc6ef563be06a5ad3",
  "code/scoring/frozen/vendor/vlmevalkit_matching.py": "7b86dfdf1efedc25637e25a02db806a5f723ee8b0ca9a7f7ad9087b002577333",
- "code/scoring/README.md": "0822f3a2d6aa2f8e9a3c0db16eb5dc38f6cb9dedc2fb02dd27e8a25a1a209799",
+ "code/scoring/README.md": "abe95d6bc09acf6f1289b3c5903781252137f7dedd1a96c5a822176e3d2d59c9",
  "code/scoring/requirements.txt": "0969da99a0bc2a1b71ed50584560f4588a37567ac63af3ddbaf3c4617ca5621a",
  "code/scoring/tests/test_evaluate.py": "f6efb50ff0ddc474424a67393a61fe24be325010d79ccd1a9b35137ae80cd885",
  "code/tests/conftest.py": "a1fe530546b45e83349db9091a446f5de2805371462af31f382e4301b24270f5",

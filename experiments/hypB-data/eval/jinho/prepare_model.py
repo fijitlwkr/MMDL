@@ -39,7 +39,7 @@ def main():
         adapter = Path(snapshot_download(repo, revision=revision,
                                         allow_patterns=["adapter_config.json", "adapter_model.safetensors"]))
 
-    training = ROOT / "assignment/experiments/hypB_train/jinho"
+    training = ROOT / "experiments/hypB-data/train/jinho"
     config = json.loads((training / "train_config.json").read_text())
     assert config["model"] == BASE and config["model_revision"] == BASE_REVISION
 

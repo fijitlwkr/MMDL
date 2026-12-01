@@ -5,7 +5,7 @@
 3단계 Judge 108건과 summarize도 완료했고 pending은 모두 0이다.
 4단계 집계·판정도 완료했다. E1·E2 모두 1차·안전 불통과, 메커니즘 통과이며 최종 불통과이다.
 최종 결과·원인 진단·런처 수정 영향은 [REPORT.md](REPORT.md)에 있다.
-결과와 설치 변경 기록은 [GENERATION_REPORT_20261101.md](GENERATION_REPORT_20261101.md),
+결과와 설치 변경 기록은 [GENERATION_REPORT.md](GENERATION_REPORT.md),
 1단계 결과와 자원 추정은 [PREPARATION_REPORT.md](PREPARATION_REPORT.md), 고정 조건은 [PLAN.md](PLAN.md)에 있다.
 raw·문항별 채점 결과는 외부 로컬 경로에 두고, 이 폴더에는 스크립트·ID 목록·요약만 보관한다.
 
@@ -16,7 +16,7 @@ raw·문항별 채점 결과는 외부 로컬 경로에 두고, 이 폴더에는
 | prepare.py | M0·기존 seed/재실행 v2 결과 재현, 네트워크 차단 상태에서 점검 |
 | aggregate.py | 두 raw와 두 v2 결과 폴더를 받아 128문항 v2 net_gain, 참고 MMMU 점수, 900문항 안전·기제·세부 통계 출력 |
 | analyze_decline.py | 세 비교의 전환 수 교차 검증, 유형·분야·과목·길이·경로 하락 통계. 원문 감사 자료는 Git 체크아웃 밖에만 기록 |
-| aggregation_20261101/ | 세 쌍 집계·하락 진단·입력 보존 검증 요약(문항별 결과 없음) |
+| aggregation/ | 세 쌍 집계·하락 진단·입력 보존 검증 요약(문항별 결과 없음) |
 | m0_length_ids.txt | SHA가 고정된 M0의 length 128문항 ID |
 | preparation_v2/ | 재현 요약, 자기 비교, seed_42 비교, 기존 M0 생성 자원 요약 |
 | verify_code.py / code_freeze.json | main code/ 전체 및 재사용 병합·분석 코드의 LF 정규화 SHA-256 확인 |
@@ -28,7 +28,7 @@ raw·문항별 채점 결과는 외부 로컬 경로에 두고, 이 폴더에는
 | run_judge.ps1 / judge_runner.py | 3단계 전용: 새 창 숨김 키 입력 → E1 5건 시험 → E1/E2 전체 → summarize. 키 저장 없음 |
 | test_judge_runner.py | API 없는 모의 실패로 키 제거·로그 비노출·pending 보존 및 pilot 응답 검사 |
 
-3단계 상태·예산·처리 경로는 [SCORING_REPORT_20261101.md](SCORING_REPORT_20261101.md)에 있다.
+3단계 상태·예산·처리 경로는 [SCORING_REPORT.md](SCORING_REPORT.md)에 있다.
 현재 PLAN의 본 기준은 k0=10(≥14), k0=14(≥18)는 참고이다. 두 기준에서 모두 불통과이다.
 
 ## CPU 재현
@@ -37,8 +37,8 @@ raw·문항별 채점 결과는 외부 로컬 경로에 두고, 이 폴더에는
 출력은 기존 폴더를 덮어쓰지 않도록 새 경로를 지정한다.
 
 ~~~powershell
-python -X utf8 work/hypB-train-git/assignment/experiments/hypB_eval/yoonseok/prepare.py --m0-raw assignment/experiments/received_20260922/results/input/raw.jsonl --m0-scores work/team-evaluator-no-length/assignment/experiments/raw_evaluation/outputs/release-v2-latest --seed-root work/error-analysis-A/results/baseline_seed_robustness --out work/eval_B_20261101/recheck_NEW
-python -X utf8 -m unittest discover -s work/hypB-train-git/assignment/experiments/hypB_eval/yoonseok -p test_aggregate.py -v
+python -X utf8 experiments/hypB-data/eval/yoonseok/prepare.py --m0-raw assignment/experiments/received_20260922/results/input/raw.jsonl --m0-scores work/team-evaluator-no-length/assignment/experiments/raw_evaluation/outputs/release-v2-latest --seed-root work/error-analysis-A/results/baseline_seed_robustness --out work/eval_B_20261101/recheck_NEW
+python -X utf8 -m unittest discover -s experiments/hypB-data/eval/yoonseok -p test_aggregate.py -v
 ~~~
 
 ## 두 실행 비교
@@ -77,7 +77,7 @@ MMMU 참고 점수는 main code/scoring/evaluate.py의 random fallback 제거 �
 HF 로그인은 사용자가 먼저 수행하며 토큰을 인자로 넣거나 로그에 기록하지 않는다.
 
 ~~~bash
-cd /workspace/MMDL/assignment/experiments/hypB_eval/yoonseok
+cd /workspace/MMDL/experiments/hypB-data/eval/yoonseok
 bash setup_gpu.sh
 bash run_gpu.sh /workspace/hypB_eval_NEW smoke
 # smoke가 통과한 뒤 각각 새 E1/, E2/에서 시작한다.
@@ -99,3 +99,5 @@ main --install의 기본 설치 단계도 그대로 사용하며, Torch 버전�
 900 고유 ID·과목별 30행·오류 없음은 main 검증기를 재사용한다.
 결과는 E1/E2별 merged/, model_receipt.json, gates/, preflight/, generation/, generation_summary.json과 로그이다.
 생성 후 raw·해시를 로컬로 보관하고 보고한다. 자동 업로드·Judge 호출·파드 종료는 없다.
+
+> 폴더 위치와 이름 정리: 이 폴더는 원래 `assignment/experiments/` 아래에 있었고, 날짜가 붙은 하위 폴더·파일 이름(예: `full_E1_20261101/`)은 날짜를 뺀 이름으로 바꿨다. 실행 기록 파일(`run.sh`, `train_args.json`, `trainer_state.json`, 로그, 생성·채점 기록) 안의 경로는 실행 당시 이름 그대로다.

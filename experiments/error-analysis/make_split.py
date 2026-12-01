@@ -5,7 +5,7 @@ Flow: 900 -> baseline wrong 300 -> wrong in all 4 runs 192 -> baseline finish=st
 Split: sort by response word count desc (tie: id asc), deal A B C D D C B A for the
 first 144, then the last 3 go to A, B, D (C also checks the extra items below).
 
-Usage: python make_split.py --repo . --out results/error_analysis
+Usage: python make_split.py --repo . --out experiments/error-analysis/results
 """
 import argparse, csv, json, random
 from pathlib import Path
@@ -22,13 +22,13 @@ def jl(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--out", default="results/error_analysis")
+    ap.add_argument("--out", default="experiments/error-analysis/results")
     a = ap.parse_args()
     repo, out = Path(a.repo), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
     base = {r["id"]: r for r in jl(repo / "results/mmmu_team_baseline/scores/item_results.jsonl")}
-    seeds = {s: {r["id"]: r for r in jl(repo / f"results/baseline_seed_robustness/{s}/item_results.jsonl")} for s in SEEDS}
+    seeds = {s: {r["id"]: r for r in jl(repo / f"experiments/baseline-seed-robustness/results/{s}/item_results.jsonl")} for s in SEEDS}
     raw = {r["id"]: r for r in jl(repo / "results/mmmu_team_baseline/raw.jsonl")}
     rep = {r["id"]: r for r in jl(repo / "assignment/experiments/repetition/results/per_item.jsonl")}
 

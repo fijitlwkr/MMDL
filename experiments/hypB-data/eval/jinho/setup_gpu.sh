@@ -9,7 +9,7 @@ export HF_HOME=/workspace/hf_cache
 export XDG_CACHE_HOME=/workspace/cache PIP_CACHE_DIR=/workspace/pip_cache TMPDIR=/workspace/tmp
 mkdir -p "$HF_HOME" "$XDG_CACHE_HOME" "$PIP_CACHE_DIR" "$TMPDIR"
 
-TRAIN_DIR="$ROOT/assignment/experiments/hypB_train/jinho"
+TRAIN_DIR="$ROOT/experiments/hypB-data/train/jinho"
 EVAL_ENV="$TRAIN_DIR/.venv-eval"
 TRAIN_ENV="$TRAIN_DIR/.venv-train"
 

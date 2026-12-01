@@ -17,7 +17,7 @@ def rows(text):
 
 
 def team(seed):
-    path = f"origin/exp/baseline-seed-robustness:results/baseline_seed_robustness/seed_{seed}/item_results.jsonl"
+    path = f"origin/exp/baseline-seed-robustness:experiments/baseline-seed-robustness/results/seed_{seed}/item_results.jsonl"
     return rows(subprocess.run(["git", "-C", str(REPO), "show", path], capture_output=True, check=True).stdout.decode("utf-8"))
 
 

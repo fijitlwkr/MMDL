@@ -45,7 +45,7 @@
 
 ### 4-1. 준비 (비용 없음)
 - k0 확정 (A와 합의). 기존 seed 실행으로 k0 값(+10 / +8 / +5)을 같은 v2 점수로 재현 확인
-- 평가용 브랜치 작업 위치 확정: `exp/hypB-data`의 `assignment/experiments/hypB_eval/yoonseok/`
+- 평가용 브랜치 작업 위치 확정: `exp/hypB-data`의 `experiments/hypB-data/eval/yoonseok/`
 - 128문항 목록, 방향 전환 마커 집계 방식을 M0 결과로 먼저 재현해 고정 (M0 24.1%, length 128 재현 확인)
 
 ### 4-2. 생성 (GPU, 확인 후)
@@ -70,7 +70,7 @@
 | 무엇 | 어디에 |
 |---|---|
 | raw 응답, 채점 결과 | 로컬 새 폴더 (해시 기록). GitHub에는 요약만 |
-| 집계·판정 보고서, 실행 기록 | GitHub `exp/hypB-data`의 `assignment/experiments/hypB_eval/yoonseok/` |
+| 집계·판정 보고서, 실행 기록 | GitHub `exp/hypB-data`의 `experiments/hypB-data/eval/yoonseok/` |
 | 평가에 쓴 모델 | 판정 후 HF 각 저장소 main에 반영하고 `v1.0` 태그 |
 
 ## 6. 지키는 것

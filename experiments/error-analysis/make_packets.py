@@ -1,7 +1,7 @@
 """Build per-member markdown packets for labeling (and one for C's extra checks).
 
-Usage: python make_packets.py --repo . --split results/error_analysis/split.csv \
-         --extra results/error_analysis/extra_for_C.csv --out data/error_analysis_packets
+Usage: python make_packets.py --repo . --split experiments/error-analysis/results/split.csv \
+         --extra experiments/error-analysis/results/extra_for_C.csv --out data/error_analysis_packets
 Images are linked as ../error_analysis_images/<id>_image_<n>.png (see fetch_images.py).
 """
 import argparse, csv, json
@@ -48,8 +48,8 @@ def item_md(i, raw, res, label_by=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--split", default="results/error_analysis/split.csv")
-    ap.add_argument("--extra", default="results/error_analysis/extra_for_C.csv")
+    ap.add_argument("--split", default="experiments/error-analysis/results/split.csv")
+    ap.add_argument("--extra", default="experiments/error-analysis/results/extra_for_C.csv")
     ap.add_argument("--out", default="data/error_analysis_packets")
     a = ap.parse_args()
     repo, out = Path(a.repo), Path(a.out)

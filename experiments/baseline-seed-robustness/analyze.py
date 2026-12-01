@@ -59,8 +59,8 @@ def group(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--baseline", type=Path, default=Path("results/mmmu_team_baseline/scores/item_results.jsonl"))
-    ap.add_argument("--runs_dir", type=Path, default=Path("results/baseline_seed_robustness"))
-    ap.add_argument("--out", type=Path, default=Path("results/baseline_seed_robustness/analysis"))
+    ap.add_argument("--runs_dir", type=Path, default=Path("experiments/baseline-seed-robustness/results"))
+    ap.add_argument("--out", type=Path, default=Path("experiments/baseline-seed-robustness/results/analysis"))
     a = ap.parse_args()
 
     base = load(a.baseline)

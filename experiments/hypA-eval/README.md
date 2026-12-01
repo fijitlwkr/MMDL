@@ -8,7 +8,7 @@
 | e2 | MMDL-team4/hypA-e2-control-2k | 7d4a8a58c427fdcbb6e9b0382e6176630770c57f |
 | e3 | MMDL-team4/hypA-e3-general-2k | e591371e742f8e5cd4e7859d892305789c3b8516 |
 
-- 시드: sampling seed 42 / 1234 / 2026, engine seed 3407. E0 는 `exp/baseline-seed-robustness` 브랜치의 `results/baseline_seed_robustness/seed_{42,1234,2026}` 을 그대로 쓴다.
+- 시드: sampling seed 42 / 1234 / 2026, engine seed 3407. E0 는 `exp/baseline-seed-robustness` 브랜치의 `experiments/baseline-seed-robustness/results/seed_{42,1234,2026}` 을 그대로 쓴다.
 - E0 와 같은 조건인지 확인한 것
   - 현재 main 의 `code/` 해시가 E0 를 돌릴 때와 같다(`run_eval.sh` 가 실행 전에 다시 검사한다).
   - `make_seed_config.py` 로 만든 시드 42 config 가 E0 seed_42 의 `config_used.yaml` 과 한 글자도 다르지 않다.
@@ -62,11 +62,11 @@
    ```
 2. 커밋용 묶음. baseline 시드 실험과 같은 방식(`raw.jsonl.gz` + 문항별 채점 `item_results.jsonl` + 채점 요약)이다.
    ```bash
-   python experiments/hypA-eval/pack_runs.py --work <작업 폴더> --dest results/hypA_eval
+   python experiments/hypA-eval/pack_runs.py --work <작업 폴더> --dest experiments/hypA-eval/results/sft
    ```
-3. 분석. E0 는 `exp/baseline-seed-robustness` 브랜치의 `results/baseline_seed_robustness/seed_{42,1234,2026}` 을 받아 둔 폴더를 넘긴다.
+3. 분석. E0 는 `exp/baseline-seed-robustness` 브랜치의 `experiments/baseline-seed-robustness/results/seed_{42,1234,2026}` 을 받아 둔 폴더를 넘긴다.
    ```bash
-   python experiments/hypA-eval/analyze.py --runs results/hypA_eval --e0 <E0 시드 폴더> --out results/hypA_eval/analysis
+   python experiments/hypA-eval/analyze.py --runs experiments/hypA-eval/results/sft --e0 <E0 시드 폴더> --out experiments/hypA-eval/results/sft/analysis
    ```
 
 `pack_runs.py` 는 시드 실험 브랜치의 파일을 그대로 가져왔다.
@@ -75,7 +75,7 @@
 
 - 생성: arm 당 33~50분, 9개 합계 약 6시간 30분. 에러 0건. 학습된 모델은 답이 짧아서 E0(97~106분)보다 빨랐다.
 - 채점: judge 대상은 arm 당 125~255문항, 9개 합계 1,669문항. 약 35분, $1.57.
-- 결과 요약: `results/hypA_eval/analysis/REPORT.md`. 의료 문항 답변을 직접 읽은 기록: `results/hypA_eval/analysis/MEDICAL_REVIEW.md`.
+- 결과 요약: `experiments/hypA-eval/results/sft/analysis/REPORT.md`. 의료 문항 답변을 직접 읽은 기록: `experiments/hypA-eval/results/sft/analysis/MEDICAL_REVIEW.md`.
 
 ## GRPO 체크포인트 평가 (2026-11-17 하경님 요청)
 
@@ -126,20 +126,20 @@ grep -E "adapter repo|LoRA 변화|경고|MERGE_OK|ABORT|START|END|uploaded" /wor
 
 ```bash
 bash experiments/hypA-eval/score_all.sh --work <작업 폴더> --arms g30_seed_42,g30_seed_1234,g30_seed_2026
-python experiments/hypA-eval/pack_runs.py --work <작업 폴더> --dest results/hypA_grpo_eval
-python experiments/hypA-eval/analyze.py --runs results/hypA_grpo_eval --e0 <E0 시드 폴더> --arms g30 --title "GRPO 체크포인트 평가" --out results/hypA_grpo_eval/analysis
+python experiments/hypA-eval/pack_runs.py --work <작업 폴더> --dest experiments/hypA-eval/results/grpo
+python experiments/hypA-eval/analyze.py --runs experiments/hypA-eval/results/grpo --e0 <E0 시드 폴더> --arms g30 --title "GRPO 체크포인트 평가" --out experiments/hypA-eval/results/grpo/analysis
 ```
 
 `analyze.py` 는 조건마다 있는 시드만 쓰고, E0 대비 값은 같은 시드의 E0 평균과 비교한다. 하경님 기준: 전체 정확도 차이가 표준오차(약 1.7pt)보다 작으면 "차이 없음".
 
-2026-11-21 결과: `results/hypA_grpo_eval/` 에 G30 과 g25·g50·g75·g100(모두 seed 42)의 채점 결과가 있다. `pack_runs.py` 는 `--work` 안의 폴더를 전부 묶으므로, 이 다섯 arm 만 든 폴더를 따로 만들어 실행했다. 분석 파일은 `analysis/` 에 있다.
+2026-11-21 결과: `experiments/hypA-eval/results/grpo/` 에 G30 과 g25·g50·g75·g100(모두 seed 42)의 채점 결과가 있다. `pack_runs.py` 는 `--work` 안의 폴더를 전부 묶으므로, 이 다섯 arm 만 든 폴더를 따로 만들어 실행했다. 분석 파일은 `analysis/` 에 있다.
 
 ```bash
-python experiments/hypA-eval/analyze.py --runs results/hypA_grpo_eval --e0 <E0 시드 폴더> --arms g30,g25,g50,g75,g100 --title "GRPO 체크포인트 평가" --out results/hypA_grpo_eval/analysis
-python experiments/hypA-eval/paired.py --runs results/hypA_grpo_eval --e0 <E0 시드 폴더> --arms g30,g25,g50,g75,g100 --out results/hypA_grpo_eval/analysis
-python experiments/hypA-eval/adapter_diff.py --adapters <step25~step100 어댑터 폴더> --steps 25,50,75,100 --out results/hypA_grpo_eval/analysis
+python experiments/hypA-eval/analyze.py --runs experiments/hypA-eval/results/grpo --e0 <E0 시드 폴더> --arms g30,g25,g50,g75,g100 --title "GRPO 체크포인트 평가" --out experiments/hypA-eval/results/grpo/analysis
+python experiments/hypA-eval/paired.py --runs experiments/hypA-eval/results/grpo --e0 <E0 시드 폴더> --arms g30,g25,g50,g75,g100 --out experiments/hypA-eval/results/grpo/analysis
+python experiments/hypA-eval/adapter_diff.py --adapters <step25~step100 어댑터 폴더> --steps 25,50,75,100 --out experiments/hypA-eval/results/grpo/analysis
 ```
 
 - `paired.py` → `PAIRED.md`: E0 seed 42 와 같은 문항끼리 짝지은 비교(맞힘/틀림 문항 수, McNemar p), 의료 150문항, 같은 학습의 이웃한 체크포인트끼리.
 - `adapter_diff.py` → `ADAPTER_DIFF.md`: 체크포인트끼리 학습된 변화(ΔW)의 상대 차이·방향 코사인·크기 비. 어댑터는 `MMDL-team4/hypA-grpo-step100-ckpt` @ `7af4beb` 에서 받는다.
-- `<E0 시드 폴더>` 는 `exp/baseline-seed-robustness` 브랜치의 `results/baseline_seed_robustness/` 다.
+- `<E0 시드 폴더>` 는 `exp/baseline-seed-robustness` 브랜치의 `experiments/baseline-seed-robustness/results/` 다.

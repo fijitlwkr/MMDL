@@ -66,7 +66,7 @@ E1과 E2는 데이터 파일만 다르고 나머지는 모두 같다.
 ## 3. 진행 순서
 
 ### 3-1. 준비
-- 데이터 브랜치 `exp/hypB-data`에 이어서 작업한다. 학습 파일은 사람별 폴더 `assignment/experiments/hypB_train/<이름>/`에 둔다.
+- 데이터 브랜치 `exp/hypB-data`에 이어서 작업한다. 학습 파일은 사람별 폴더 `experiments/hypB-data/train/<이름>/`에 둔다.
 - 가설 A와 학습 설정을 맞춘다 (이미지 해상도 지정, 응답만 loss, 시각 쪽 고정).
 - 학습 스크립트를 작성한다.
 
@@ -106,7 +106,7 @@ E1과 E2는 데이터 파일만 다르고 나머지는 모두 같다.
 | 무엇 | 어디에 |
 |---|---|
 | 데이터 선별 규칙·스크립트·문항 목록 | GitHub `exp/hypB-data` (커밋 `44c7449`, push 완료) |
-| 학습 스크립트, 설정, 파일럿 결과, 학습 로그 | GitHub `exp/hypB-data`의 `assignment/experiments/hypB_train/<이름>/` (사람별 폴더) |
+| 학습 스크립트, 설정, 파일럿 결과, 학습 로그 | GitHub `exp/hypB-data`의 `experiments/hypB-data/train/<이름>/` (사람별 폴더) |
 | E1 LoRA adapter, 학습 설정 기록 | HF 비공개 모델 저장소 `MMDL-team4/hypB-e1-structured-3k`, 브랜치 `run-<이름>` |
 | E2 LoRA adapter, 학습 설정 기록 | HF 비공개 모델 저장소 `MMDL-team4/hypB-e2-answer-3k`, 브랜치 `run-<이름>` |
 | 병합 모델 (약 9GB) | 필요할 때만. 기본은 평가 때 원본 + adapter로 병합 |

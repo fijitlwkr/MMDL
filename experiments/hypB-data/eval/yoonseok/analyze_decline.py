@@ -96,7 +96,7 @@ def main():
     for left_name, right_name in (('M0', 'E1'), ('M0', 'E2'), ('E1', 'E2')):
         name = left_name + '_vs_' + right_name
         result, lost = analyze_pair(name, raw[left_name], raw[right_name], scored[left_name], scored[right_name])
-        frozen = json.loads((HERE / 'aggregation_20261101' / (name + '.json')).read_text(encoding='utf-8'))
+        frozen = json.loads((HERE / 'aggregation' / (name + '.json')).read_text(encoding='utf-8'))
         for field in ('gains', 'losses', 'net_gain'):
             require(result['v2'][field] == frozen['safety_900_v2'][field], 'Frozen aggregate reconciliation: ' + name)
         summary['comparisons'][name] = result

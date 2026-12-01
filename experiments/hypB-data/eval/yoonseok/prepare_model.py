@@ -30,7 +30,7 @@ def main():
     adapter = Path(snapshot_download(repo, revision=revision,
                                     allow_patterns=["adapter_config.json", "adapter_model.safetensors"]))
     assert base.name == BASE_REVISION and adapter.name == revision
-    training = ROOT / "assignment/experiments/hypB_train/yoonseok"
+    training = ROOT / "experiments/hypB-data/train/yoonseok"
     config = json.loads((training / "train_config.json").read_text())
     assert config["model"] == BASE and config["model_revision"] == BASE_REVISION
     subprocess.run([sys.executable, str(training / "merge.py"), str(adapter), str(args.out)], check=True)

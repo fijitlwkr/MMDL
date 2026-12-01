@@ -50,8 +50,8 @@ prepare 시에는 Judge 69/39건이 남아 overall accuracy를 null로 유지했
 
 v2의 비정상 종료·Z·추출 실패는 기존 규정대로 오답 처리했다.
 API 오류는 0건이며 HTTP 200 응답 108건을 저장했다. 모든 응답 모델은 지정된 snapshot과 일치한다.
-문항별 결과는 로컬에만 보관하고, [E1 요약](scoring_20261101/E1_summary.json)과
-[E2 요약](scoring_20261101/E2_summary.json)에는 요청된 집단 통계와 provenance만 담았다.
+문항별 결과는 로컬에만 보관하고, [E1 요약](scoring/E1_summary.json)과
+[E2 요약](scoring/E2_summary.json)에는 요청된 집단 통계와 provenance만 담았다.
 
 ## 비용 예산
 
@@ -99,7 +99,7 @@ v2는 비정상 종료·Z·빈 답을 완료된 추출 실패·오답으로 처�
 첫 런처가 종료하며 키를 삭제했기 때문에 재개 창에서 키를 다시 한 번 입력받는다.
 
 재개를 완료했고 두 모델 모두 pending=0이다. 최초 5건의 responses·HTTP receipt·journal 바이트 prefix가
-그대로임을 [캐시 검증](scoring_20261101/pilot_cache_verification.json)으로 확인했다.
+그대로임을 [캐시 검증](scoring/pilot_cache_verification.json)으로 확인했다.
 API 시도·응답은 E1 각 69건, E2 각 39건이며 중복 호출이나 API 오류는 없다.
-런처 [최종 실행 요약](scoring_20261101/execution_summary.json)은 complete 상태이다.
+런처 [최종 실행 요약](scoring/execution_summary.json)은 complete 상태이다.
 본 기준 k0=10(≥14)과 참고 k0=14(≥18)는 기록만 했고, net_gain·안전 기준·가설 판정은 계산하지 않았다.

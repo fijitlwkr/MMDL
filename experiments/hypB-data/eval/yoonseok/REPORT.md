@@ -30,7 +30,7 @@ GPU·API 추가 호출, 재채점, 체크포인트 변경, HF main 반영·v1.0 
 - 정답→오답 원문 대조 자료: work/eval_B_20261101/analysis_20261101/ (Git 체크아웃 밖)
 
 문항·응답·정답·개별 Judge 결과는 커밋하지 않는다. 아래 ID 표는 진단 요약이며 원문 인용은 없다.
-검증 기록은 [verification.json](aggregation_20261101/verification.json)에 있다.
+검증 기록은 [verification.json](aggregation/verification.json)에 있다.
 
 ## 2. 결과와 판정
 
@@ -258,7 +258,7 @@ check_env·평가 코드·config·정책·Judge max_tokens=8·문항별 판정�
 해당 1건은 여전히 추출 실패/오답이며 재호출하거나 정상 응답으로 교체하지 않았다.
 새 창에서는 저장된 5건을 재사용해 E1 나머지 64건과 E2 39건만 호출했다.
 
-[최초 캐시 검증](scoring_20261101/pilot_cache_verification.json)에서 최초 5응답,
+[최초 캐시 검증](scoring/pilot_cache_verification.json)에서 최초 5응답,
 HTTP receipt, 최초 10 journal 이벤트의 바이트 prefix SHA-256 보존을 확인했다.
 총 API 시도/응답은 E1 69/69, E2 39/39(중복·API 오류 0)이다.
 E1 Judge 종료는 stop 68 /length 1, E2는 stop 39이고 모두 pending=0이다.
@@ -268,10 +268,10 @@ API usage 비용은 기존 기록대로 E1 $0.0545484 /E2 $0.0046224, 합계 $0.
 
 ## 7. 산출물·검증과 해석 범위
 
-- [M0 vs E1](aggregation_20261101/M0_vs_E1.json), [M0 vs E2](aggregation_20261101/M0_vs_E2.json), [E1 vs E2](aggregation_20261101/E1_vs_E2.json): 기존 aggregate.py 원출력, 집단 요약만 보관.
-- [하락 진단](aggregation_20261101/decline_summary.json): 유형·분야·30과목의 전환 수, 상실/획득 집합의 길이·경로 통계.
+- [M0 vs E1](aggregation/M0_vs_E1.json), [M0 vs E2](aggregation/M0_vs_E2.json), [E1 vs E2](aggregation/E1_vs_E2.json): 기존 aggregate.py 원출력, 집단 요약만 보관.
+- [하락 진단](aggregation/decline_summary.json): 유형·분야·30과목의 전환 수, 상실/획득 집합의 길이·경로 통계.
 - [analyze_decline.py](analyze_decline.py): 기존 집계 전환 수와 교차 대조하며 원문 감사 파일은 Git 체크아웃 밖 새 경로에만 기록.
-- [검증](aggregation_20261101/verification.json): raw 해시, 3단계 채점 입력 해시 보존, 평가 코드 40파일 고정, PLAN 동일성, 전환 합계 교차 대조.
+- [검증](aggregation/verification.json): raw 해시, 3단계 채점 입력 해시 보존, 평가 코드 40파일 고정, PLAN 동일성, 전환 합계 교차 대조.
 - 원문·개별 결과·요청·응답은 Git에 추가하지 않는다. 공개 JSON에는 문항별 배열·원문 필드가 없다.
 
 이번 결과는 지정된 900 validation 문항, 고정 모델·추론·v2 채점에 대한 결과다.

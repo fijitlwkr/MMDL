@@ -5,8 +5,8 @@ parquet's sha256, and writes only the needed images as <id>_image_<n>.png.
 Images already extracted in assignment/experiments/failure_review/images are reused.
 Needs: pip install pyarrow  (network access to huggingface.co)
 
-Usage: python fetch_images.py --repo . --ids results/error_analysis/split.csv \
-         --extra results/error_analysis/extra_for_C.csv --out data/error_analysis_images
+Usage: python fetch_images.py --repo . --ids experiments/error-analysis/results/split.csv \
+         --extra experiments/error-analysis/results/extra_for_C.csv --out data/error_analysis_images
 """
 import argparse, csv, hashlib, io, json, shutil, urllib.request
 from collections import defaultdict
@@ -20,8 +20,8 @@ def sha256(b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--ids", default="results/error_analysis/split.csv")
-    ap.add_argument("--extra", default="results/error_analysis/extra_for_C.csv")
+    ap.add_argument("--ids", default="experiments/error-analysis/results/split.csv")
+    ap.add_argument("--extra", default="experiments/error-analysis/results/extra_for_C.csv")
     ap.add_argument("--out", default="data/error_analysis_images")
     ap.add_argument("--cache", default="data/error_analysis_images/.parquet_cache")  # inside git-ignored data/*_images/
     a = ap.parse_args()

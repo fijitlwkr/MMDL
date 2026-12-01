@@ -30,9 +30,9 @@ Judge 호출은 0회이며, 파드는 Stop/Terminate하지 않았다.
 | E2 adapter | MMDL-team4/hypB-e2-answer-3k | 72e45c1bb07eb79179739fae949ccf80f21e891b |
 
 기본 환경 패키지와 병합 환경 패키지는 각각
-[generation packages](generation_20261101/packages_generation.txt),
-[merge packages](generation_20261101/packages_merge.txt)에 기록했다.
-[환경 요약](generation_20261101/environment_summary.json)에는 Torch 유지·PEFT 미설치·이미지·GPU·소스가 있다.
+[generation packages](generation/packages_generation.txt),
+[merge packages](generation/packages_merge.txt)에 기록했다.
+[환경 요약](generation/environment_summary.json)에는 Torch 유지·PEFT 미설치·이미지·GPU·소스가 있다.
 
 ## 소량 시험
 
@@ -76,8 +76,8 @@ E1 완료 직후 생성 시간·length 수를 중간 보고한 뒤 E2를 시작�
   기본 Python에 PEFT를 추가하지 않았다.
 - 결과는 생성·검증 통계이다. 정확도 채점과 가설 판정은 수행하지 않았다.
 
-상세 숫자는 [E1 요약](generation_20261101/E1_summary.json),
-[E2 요약](generation_20261101/E2_summary.json)에 있다.
+상세 숫자는 [E1 요약](generation/E1_summary.json),
+[E2 요약](generation/E2_summary.json)에 있다.
 
 ## raw 전송과 해시
 
@@ -96,20 +96,20 @@ E1 완료 직후 생성 시간·length 수를 중간 보고한 뒤 E2를 시작�
   재개 시 PEP 668 최초 오류 기록도 공통 백업에 포함했다.
 
 raw 및 실행별 압축 기록의 파드·로컬 SHA-256이 모두 일치했다.
-[E1 전송 검증](generation_20261101/E1_transfer_verification.json),
-[E2 전송 검증](generation_20261101/E2_transfer_verification.json),
-[공통 기록 검증](generation_20261101/common_transfer_verification.json)에 보관했다.
+[E1 전송 검증](generation/E1_transfer_verification.json),
+[E2 전송 검증](generation/E2_transfer_verification.json),
+[공통 기록 검증](generation/common_transfer_verification.json)에 보관했다.
 
 병합 safetensors의 파일별 SHA-256은
-[E1](generation_20261101/E1_merged_safetensors.sha256),
-[E2](generation_20261101/E2_merged_safetensors.sha256)에 있다.
+[E1](generation/E1_merged_safetensors.sha256),
+[E2](generation/E2_merged_safetensors.sha256)에 있다.
 병합 모델은 HF나 GitHub에 올리지 않았다.
 
 ## 설치 변경 기록
 
 1. 최초 setup_gpu.sh는 baseline과 달리 새 venv를 생성해 PyPI Torch 메타데이터 2.8.0을 설치했다.
    고정 게이트의 2.8.0+cu128 조건을 통과하지 못해 생성 전에 중단했다.
-   [최초 실패 요약](gpu_20261101_setup/failure_summary.json)과 원본 기록을 보존했다.
+   [최초 실패 요약](gpu_setup/failure_summary.json)과 원본 기록을 보존했다.
 2. 사용자 지시에 따라 기본 Python을 먼저 검사했다.
    배포 메타데이터와 torch.__version__ 모두 2.8.0+cu128임을 확인한 뒤 설치했다.
    setup_gpu.sh의 venv 생성·PEFT 설치를 제거하고, 기본 Python에서 main과 같은 requirements 설치를 사용했다.
