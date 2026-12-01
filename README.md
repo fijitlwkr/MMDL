@@ -12,7 +12,7 @@
 
 | | 방법 | 최종 모델 | 자세히 |
 |---|---|---|---|
-| 가설 A | 약한 분야(의료 등) 데이터로 SFT → GRPO | A_best = GRPO step100 | [`experiments/hypA-eval/`](experiments/hypA-eval/README.md), [`experiments/hypA-rl-bench/`](experiments/hypA-rl-bench/README.md), [`experiments/hypA-omr-data/`](experiments/hypA-omr-data/README.md), [`experiments/hypA-rl-pool/`](experiments/hypA-rl-pool/README.md), [`experiments/hypA-rl-train/`](experiments/hypA-rl-train/README.md) |
+| 가설 A | 약한 분야(의료 등) 데이터로 SFT(E1~E3), 이어서 baseline에서 GRPO | A_best = GRPO step100 | [`experiments/hypA-eval/`](experiments/hypA-eval/README.md), [`experiments/hypA-rl-bench/`](experiments/hypA-rl-bench/README.md), [`experiments/hypA-omr-data/`](experiments/hypA-omr-data/README.md), [`experiments/hypA-rl-pool/`](experiments/hypA-rl-pool/README.md), [`experiments/hypA-rl-train/`](experiments/hypA-rl-train/README.md) |
 | 가설 B | 교사 정리 풀이 SFT(E1~E3) → 자기 응답 DPO(D1·D2'·D3) | B_best = D3-e1 | [`experiments/hypB-data/`](experiments/hypB-data/README.md), [`experiments/hypB-train/`](experiments/hypB-train/README.md) |
 
 ---
@@ -28,6 +28,7 @@
 | B_best (D3-e1) | 67.00 (seed 3407) | 66.07 | 52.89 | 53.69 |
 
 - test·Pro는 세 모델 모두 같은 평가 코드와 seed 3407로 한 번씩 평가했다. validation은 팀마다 기준 seed가 달라 괄호에 적었다.
+- 괄호의 seed는 추론 sampling seed다(학습 seed는 3407). 같은 sampling seed 42의 validation: baseline 66.22 (596), A_best 67.67 (609), B_best 67.00 (603).
 - MMMU-Pro는 공식 MMMU-Pro 프롬프트가 아니라 MMMU와 같은 프롬프트로 평가했다. 1,730문항 중 577문항이 MMMU validation 문항이라 겹치지 않는 1,153문항도 적었다.
 
 baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [확정 baseline 결과](results/mmmu_team_baseline/README.md) · [baseline 실험 근거 목차](assignment/experiments/README.md)
@@ -81,7 +82,9 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | `experiments/baseline-seed-robustness/` | baseline seed 흔들림 | fijitlwkr |
 | `experiments/error-analysis/` (스크립트·가이드) | baseline 오답 분석 | fijitlwkr |
 | `experiments/error-analysis/results/` | 오답 라벨·교차 검수 결과 | fijitlwkr, OnlyDev321, mo9ul, codezerodone (공동) |
-| `experiments/hypA-eval/`, `hypA-rl-bench/`, `hypA-omr-data/` | 가설 A SFT·GRPO·데이터 준비 | mo9ul |
+| `experiments/hypA-eval/` | 가설 A 평가 | mo9ul |
+| `experiments/hypA-rl-bench/` | 가설 A GRPO 사전 테스트·선별 실행 | mo9ul |
+| `experiments/hypA-omr-data/` | 가설 A OMR 데이터 | mo9ul |
 | `experiments/hypA-rl-pool/` | 가설 A GRPO 학습 풀 생성 | fijitlwkr |
 | `experiments/hypA-rl-train/` | 가설 A GRPO 학습·보상 코드 | fijitlwkr (`run_step100.sh`는 mo9ul) |
 | `experiments/hypB-data/data/` | 가설 B SFT 데이터 구성 | codezerodone |
@@ -89,6 +92,8 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | `experiments/hypB-data/train/yoonseok/`, `eval/yoonseok/` | 가설 B SFT 학습·평가 | codezerodone |
 | `experiments/hypB-train/` | 가설 B DPO·개발 세트·병합 실험 | codezerodone |
 | `experiments/mmmu-test-eval/`, `mmmu-pro-eval/` | 팀 공통 test·Pro 평가 코드 | codezerodone |
+
+위 표는 레포 폴더 기준이다. 가설 A의 데이터(OMR 제외)와 학습(SFT E1~E3, GRPO pilot30·merger30)은 fijitlwkr가 진행했다. OMR 데이터는 mo9ul이 전담했고, mo9ul은 요청받은 선별 작업과 GRPO step100 학습도 맡았다.
 
 ### 데이터·모델 (Hugging Face `MMDL-team4`)
 
@@ -113,13 +118,30 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | A_best | baseline + `MMDL-team4/hypA-grpo-step100` adapter를 병합 |
 | B_best | baseline + `MMDL-team4/hypB-d3e1-dpo` adapter를 병합 |
 
-adapter 병합은 test 패키지의 병합 스크립트를 쓴다 (PEFT 0.17.1 환경). base·adapter 해시를 확인하고 병합본 해시를 기록한다.
+adapter 병합은 test 패키지의 병합 스크립트를 쓴다. 별도 환경(Python 3.11 이상, torch 2.8.0+cu128, PEFT 0.17.1)이 필요하다. base·adapter 해시를 확인하고 병합본 해시를 기록한다.
 
 ```bash
+# 병합 환경과 파일 받기 (레포 최상위에서)
+python -m venv <MERGE_ENV> && source <MERGE_ENV>/bin/activate
+pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+pip install peft==0.17.1 transformers==4.57.1 accelerate==1.11.0 huggingface-hub==0.35.3
+hf download Qwen/Qwen3-VL-4B-Instruct --revision ebb281ec70b05090aa6165b016eac8ec08e71b17 --local-dir <BASE_DIR>
+hf download MMDL-team4/<ADAPTER_REPO> --local-dir <ADAPTER_DIR>   # hypA-grpo-step100 또는 hypB-d3e1-dpo
+
 cd experiments/mmmu-test-eval
 python scripts/test_merge_adapter.py --base <BASE_DIR> --adapter <ADAPTER_DIR> --out <MERGED_DIR> \
-  --base-sha256 <BASE_SHARD1_SHA> <BASE_SHARD2_SHA> --adapter-sha256 <ADAPTER_SHA>
+  --base-sha256 30a01a0556622645a3cce87b655bbbbbc1f170c196099f1b666c93202c3339a9 \
+                046296a2a387efb43b0c997d5833c789604d168834f6e0d3064bf7bb13d002a6 \
+  --adapter-sha256 <ADAPTER_SHA>
+deactivate
 ```
+
+| 모델 | `<ADAPTER_SHA>` (`adapter_model.safetensors` SHA-256) |
+|---|---|
+| A_best | `58c5201415d1da3569da0ed1535377ace14f2a27ca66e810c761092d2e4c6250` |
+| B_best | `53b1ee59b11807c6d6df008bdaca3d1be6b89195f780054f5929fb1fddc7671f` |
+
+이후 단계의 `<MODEL_DIR>`는 baseline이면 `<BASE_DIR>`, A_best·B_best면 `<MERGED_DIR>`이다.
 
 ### 1. MMMU validation (900문항)
 
@@ -128,6 +150,13 @@ HF_HOME=<HF_CACHE_DIR> bash code/run_mmmu_eval.sh --install --out <OUT_DIR> --da
 ```
 
 `--model_path`를 빼면 baseline을 평가한다.
+
+A_best의 validation 수치(67.67)는 sampling seed 42다. baseline·B_best는 기본값 3407이다. seed 42 설정은 아래처럼 만들고 위 명령에 `--config <CONFIG_42>`를 붙인다.
+
+```bash
+python experiments/baseline-seed-robustness/make_seed_config.py --base code/config.yaml \
+  --out <CONFIG_42> --sampling-seed 42 --engine-seed 3407
+```
 
 ### 2. MMMU test (10,500문항)
 

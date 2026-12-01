@@ -8,7 +8,7 @@
 | e2 | MMDL-team4/hypA-e2-control-2k | 7d4a8a58c427fdcbb6e9b0382e6176630770c57f |
 | e3 | MMDL-team4/hypA-e3-general-2k | e591371e742f8e5cd4e7859d892305789c3b8516 |
 
-- 시드: sampling seed 42 / 1234 / 2026, engine seed 3407. E0 는 `exp/baseline-seed-robustness` 브랜치의 `experiments/baseline-seed-robustness/results/seed_{42,1234,2026}` 을 그대로 쓴다.
+- 시드: sampling seed 42 / 1234 / 2026, engine seed 3407. E0 는 `main` 브랜치의 `experiments/baseline-seed-robustness/results/seed_{42,1234,2026}` 을 그대로 쓴다.
 - E0 와 같은 조건인지 확인한 것
   - 현재 main 의 `code/` 해시가 E0 를 돌릴 때와 같다(`run_eval.sh` 가 실행 전에 다시 검사한다).
   - `make_seed_config.py` 로 만든 시드 42 config 가 E0 seed_42 의 `config_used.yaml` 과 한 글자도 다르지 않다.
@@ -64,7 +64,7 @@
    ```bash
    python experiments/hypA-eval/pack_runs.py --work <작업 폴더> --dest experiments/hypA-eval/results/sft
    ```
-3. 분석. E0 는 `exp/baseline-seed-robustness` 브랜치의 `experiments/baseline-seed-robustness/results/seed_{42,1234,2026}` 을 받아 둔 폴더를 넘긴다.
+3. 분석. E0 는 `main` 브랜치의 `experiments/baseline-seed-robustness/results/seed_{42,1234,2026}` 을 받아 둔 폴더를 넘긴다.
    ```bash
    python experiments/hypA-eval/analyze.py --runs experiments/hypA-eval/results/sft --e0 <E0 시드 폴더> --out experiments/hypA-eval/results/sft/analysis
    ```
@@ -142,4 +142,4 @@ python experiments/hypA-eval/adapter_diff.py --adapters <step25~step100 어댑�
 
 - `paired.py` → `PAIRED.md`: E0 seed 42 와 같은 문항끼리 짝지은 비교(맞힘/틀림 문항 수, McNemar p), 의료 150문항, 같은 학습의 이웃한 체크포인트끼리.
 - `adapter_diff.py` → `ADAPTER_DIFF.md`: 체크포인트끼리 학습된 변화(ΔW)의 상대 차이·방향 코사인·크기 비. 어댑터는 `MMDL-team4/hypA-grpo-step100-ckpt` @ `7af4beb` 에서 받는다.
-- `<E0 시드 폴더>` 는 `exp/baseline-seed-robustness` 브랜치의 `experiments/baseline-seed-robustness/results/` 다.
+- `<E0 시드 폴더>` 는 `main` 브랜치의 `experiments/baseline-seed-robustness/results/` 다.

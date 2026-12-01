@@ -5,7 +5,7 @@
 | 모델 | 정체 | 담당 |
 |---|---|---|
 | baseline | `Qwen/Qwen3-VL-4B-Instruct` rev `ebb281ec`, 학습 없음 | fijitlwkr |
-| A_best | baseline + GRPO step100 (`MMDL-team4/hypA-grpo-step100`, 공개. 원본 `hypA-grpo-step100-ckpt`의 `step100/`) | mo9ul |
+| A_best | baseline + GRPO step100 (`MMDL-team4/hypA-grpo-step100`, 공개. 원본 `hypA-grpo-step100-ckpt`의 `step100/`) | fijitlwkr (학습 풀·코드), mo9ul (step100 학습·평가) |
 | B_best | baseline + D3-e1 DPO (`MMDL-team4/hypB-d3e1-dpo`), RNE 병합 | codezerodone |
 
 ## 결과
@@ -17,7 +17,7 @@
 | B_best | 67.00 (603, seed 3407) | 66.07 (6,937) | 52.89 (915) | 53.69 (619) |
 
 - test·Pro: 세 모델 모두 같은 평가 코드(`experiments/mmmu-test-eval/`, `experiments/mmmu-pro-eval/`), sampling·engine seed 3407, v2 채점 + Judge `gpt-4.1-mini-2025-04-14`.
-- validation: 팀마다 기준 seed가 달라 괄호에 적었다. baseline seed 42는 596(66.22).
+- validation: 팀마다 기준 seed가 달라 괄호에 적었다. 괄호의 seed는 추론 sampling seed다(학습 seed는 3407). 같은 sampling seed 42의 validation: baseline 66.22 (596), A_best 67.67 (609), B_best 67.00 (603).
 - MMMU-Pro는 공식 MMMU-Pro 프롬프트가 아니라 MMMU와 같은 프롬프트로 평가했다. MMMU-Pro 1,730문항 중 577문항은 MMMU validation 문항이라 겹치지 않는 1,153문항도 함께 적었다.
 
 ## 폴더
