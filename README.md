@@ -12,7 +12,7 @@
 
 | | 방법 | 최종 모델 | 자세히 |
 |---|---|---|---|
-| 가설 A | 약한 분야(의료 등) 데이터로 SFT → GRPO | A_best = GRPO step100 | [`experiments/hypA-eval/`](experiments/hypA-eval/README.md), [`experiments/hypA-rl-bench/`](experiments/hypA-rl-bench/README.md), [`experiments/hypA-omr-data/`](experiments/hypA-omr-data/README.md) |
+| 가설 A | 약한 분야(의료 등) 데이터로 SFT → GRPO | A_best = GRPO step100 | [`experiments/hypA-eval/`](experiments/hypA-eval/README.md), [`experiments/hypA-rl-bench/`](experiments/hypA-rl-bench/README.md), [`experiments/hypA-omr-data/`](experiments/hypA-omr-data/README.md), [`experiments/hypA-rl-pool/`](experiments/hypA-rl-pool/README.md), [`experiments/hypA-rl-train/`](experiments/hypA-rl-train/README.md) |
 | 가설 B | 교사 정리 풀이 SFT(E1~E3) → 자기 응답 DPO(D1·D2'·D3) | B_best = D3-e1 | [`experiments/hypB-data/`](experiments/hypB-data/README.md), [`experiments/hypB-train/`](experiments/hypB-train/README.md) |
 
 ---
@@ -64,6 +64,8 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 │   ├── hypA-eval/                # 가설 A 평가 (results/sft, results/grpo)
 │   ├── hypA-rl-bench/            # 가설 A GRPO 사전 테스트
 │   ├── hypA-omr-data/            # 가설 A 데이터 준비·중복 검사
+│   ├── hypA-rl-pool/             # 가설 A GRPO 학습 풀 생성
+│   ├── hypA-rl-train/            # 가설 A GRPO 학습·보상 코드
 │   ├── hypB-data/                # 가설 B SFT 데이터·학습·평가
 │   ├── hypB-train/               # 가설 B DPO·개발 세트·병합 (results/eval, results/dev)
 │   ├── mmmu-test-eval/           # MMMU test 평가 코드 (공통)
@@ -80,6 +82,8 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | `experiments/error-analysis/` (스크립트·가이드) | baseline 오답 분석 | fijitlwkr |
 | `experiments/error-analysis/results/` | 오답 라벨·교차 검수 결과 | fijitlwkr, OnlyDev321, mo9ul, codezerodone (공동) |
 | `experiments/hypA-eval/`, `hypA-rl-bench/`, `hypA-omr-data/` | 가설 A SFT·GRPO·데이터 준비 | mo9ul |
+| `experiments/hypA-rl-pool/` | 가설 A GRPO 학습 풀 생성 | fijitlwkr |
+| `experiments/hypA-rl-train/` | 가설 A GRPO 학습·보상 코드 | fijitlwkr (`run_step100.sh`는 mo9ul) |
 | `experiments/hypB-data/data/` | 가설 B SFT 데이터 구성 | codezerodone |
 | `experiments/hypB-data/train/jinho/`, `eval/jinho/` | 가설 B SFT 학습·평가 | OnlyDev321 |
 | `experiments/hypB-data/train/yoonseok/`, `eval/yoonseok/` | 가설 B SFT 학습·평가 | codezerodone |
