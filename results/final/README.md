@@ -5,7 +5,7 @@
 | 모델 | 정체 | 담당 |
 |---|---|---|
 | baseline | `Qwen/Qwen3-VL-4B-Instruct` rev `ebb281ec`, 학습 없음 | fijitlwkr |
-| A_best | baseline + GRPO step100 (`MMDL-team4/hypA-grpo-step100-ckpt`) | mo9ul |
+| A_best | baseline + GRPO step100 (`MMDL-team4/hypA-grpo-step100`, 공개. 원본 `hypA-grpo-step100-ckpt`의 `step100/`) | mo9ul |
 | B_best | baseline + D3-e1 DPO (`MMDL-team4/hypB-d3e1-dpo`), RNE 병합 | codezerodone |
 
 ## 결과

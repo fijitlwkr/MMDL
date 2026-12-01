@@ -90,13 +90,16 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | `experiments/hypB-train/` | 가설 B DPO·개발 세트·병합 실험 | codezerodone |
 | `experiments/mmmu-test-eval/`, `mmmu-pro-eval/` | 팀 공통 test·Pro 평가 코드 | codezerodone |
 
-### 데이터·모델 (Hugging Face `MMDL-team4`, 비공개)
+### 데이터·모델 (Hugging Face `MMDL-team4`)
+
+최종 adapter 2개는 공개(Apache-2.0)이고, 나머지는 팀 비공개다.
 
 | 종류 | 저장소 |
 |---|---|
+| 최종 adapter (공개) | [`hypA-grpo-step100`](https://huggingface.co/MMDL-team4/hypA-grpo-step100) (A_best), [`hypB-d3e1-dpo`](https://huggingface.co/MMDL-team4/hypB-d3e1-dpo) (B_best) |
 | 학습 데이터 | `hypA-train-data`, `hypA-rl-data`, `hypA-rl-bench64`, `hypB-train-data`, `hypB-rl-data` |
 | 평가 raw | `mmmu-test-eval-raw`, `mmmu-pro-eval-raw`, `hypA-eval-raw`, `hypB-eval-raw` |
-| adapter | `hypA-e1-matched-2k`, `hypA-e2-control-2k`, `hypA-e3-general-2k`, `hypA-grpo-pilot30-ckpt`, `hypA-grpo-merger30-ckpt`, `hypA-grpo-step100-ckpt`, `hypB-e1-structured-3k`, `hypB-e2-answer-3k`, `hypB-d1-dpo`, `hypB-d2p-dpo`, `hypB-d3e1-dpo` |
+| adapter (비공개) | `hypA-e1-matched-2k`, `hypA-e2-control-2k`, `hypA-e3-general-2k`, `hypA-grpo-pilot30-ckpt`, `hypA-grpo-merger30-ckpt`, `hypA-grpo-step100-ckpt`(학습 로그·중간 체크포인트 포함), `hypB-e1-structured-3k`, `hypB-e2-answer-3k`, `hypB-d1-dpo`, `hypB-d2p-dpo`, `hypB-d3e1-dpo` |
 
 ---
 
@@ -107,7 +110,7 @@ baseline 과제 자료: [과제 제출 보고서](reports/mmmu_baseline.md) · [
 | 모델 | 준비 |
 |---|---|
 | baseline | `Qwen/Qwen3-VL-4B-Instruct` rev `ebb281ec70b05090aa6165b016eac8ec08e71b17` 그대로 |
-| A_best | baseline + `MMDL-team4/hypA-grpo-step100-ckpt`의 `step100/` adapter를 병합 |
+| A_best | baseline + `MMDL-team4/hypA-grpo-step100` adapter를 병합 |
 | B_best | baseline + `MMDL-team4/hypB-d3e1-dpo` adapter를 병합 |
 
 adapter 병합은 test 패키지의 병합 스크립트를 쓴다 (PEFT 0.17.1 환경). base·adapter 해시를 확인하고 병합본 해시를 기록한다.
